@@ -55,7 +55,7 @@ jobs:
           -p:DebugSymbols=false
           -o .\_publish
 
-      - name: Check and package executable
+      - name: Check executable
         shell: pwsh
         run: |
           $exe = Join-Path $PWD '_publish\KH1 ARD Viewer.exe'
@@ -66,17 +66,12 @@ jobs:
           if ($size -lt 100KB) {
             throw "The executable is unexpectedly small ($size bytes)."
           }
-          $namedExe = Join-Path $PWD '_publish\KH1ARDViewer.exe'
-          Rename-Item -LiteralPath $exe -NewName 'KH1ARDViewer.exe'
-          Compress-Archive -LiteralPath $namedExe `
-            -DestinationPath (Join-Path $PWD '_publish\KH1ARDViewer.zip') `
-            -CompressionLevel Optimal
           Write-Host "Executable ready: $([math]::Round($size / 1MB, 2)) MB"
 
       - uses: actions/upload-artifact@v7
         with:
-          name: KH1ARDViewer
-          path: '_publish/KH1ARDViewer.zip'
+          name: KH1-ARD-Viewer
+          path: '_publish/KH1 ARD Viewer.exe'
           if-no-files-found: error
 
   release:
@@ -88,7 +83,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v8
         with:
-          name: KH1ARDViewer
+          name: KH1-ARD-Viewer
           path: exe
 
       - name: Choose release tag
@@ -109,5 +104,5 @@ jobs:
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.tag.outputs.tag }}
-          files: 'exe/KH1ARDViewer.zip'
+          files: 'exe/KH1 ARD Viewer.exe'
           generate_release_notes: true
