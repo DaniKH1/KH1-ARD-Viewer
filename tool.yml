@@ -1,5 +1,5 @@
 title: KH1 ARD Viewer
-description: …
+description: KH1 ARD Viewer is a standalone desktop application for inspecting, rendering, and exporting 3D assets from Kingdom Hearts ARD files.
 windows:
   download: KH1ARDViewer-*.zip
   open: KH1.ARD.Viewer.exe
