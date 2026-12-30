@@ -1,0 +1,5 @@
+title: KH1 ARD Viewer
+description: …
+windows:
+  download: KH1ARDViewer-*.zip
+  open: KH1.ARD.Viewer.exe
